@@ -1,0 +1,365 @@
+/* =====================================================
+   Tema: "PCB / Arduino" - teal papan sirkuit, aksen tembaga/amber
+   seperti LED menyala di atas dot-matrix.
+===================================================== */
+:root {
+  --pcb: #0b1613;
+  --panel: #0f1e1a;
+  --panel-2: #122622;
+  --garis: #1f3b35;
+  --teal: #00b3ac;
+  --teal-redup: #0a5c57;
+  --tembaga: #e0a456;
+  --amber: #ffb347;
+  --hijau: #38d39f;
+  --bahaya: #ff6464;
+  --teks: #eaf5f2;
+  --teks-redup: #8fada6;
+  --font-judul: "Chakra Petch", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--pcb);
+  color: var(--teks);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  position: relative;
+}
+
+/* ---------- latar papan sirkuit ---------- */
+.papan-sirkuit {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(0, 179, 172, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 179, 172, 0.07) 1px, transparent 1px),
+    radial-gradient(rgba(224, 164, 86, 0.18) 1.4px, transparent 1.6px);
+  background-size: 34px 34px, 34px 34px, 34px 34px;
+  background-position: 0 0, 0 0, 17px 17px;
+  mask-image: radial-gradient(ellipse at top, black 0%, transparent 75%);
+}
+
+header, main, footer { position: relative; z-index: 1; }
+
+/* ---------- header ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  background: rgba(11, 22, 19, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--garis);
+}
+
+.merek { display: flex; align-items: center; gap: 14px; }
+
+.chip-logo {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--teal-redup);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chip-logo .inti {
+  color: var(--teal);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 179, 172, 0.7);
+}
+.chip-logo .pin {
+  position: absolute;
+  width: 7px;
+  height: 3px;
+  background: var(--tembaga);
+  border-radius: 1px;
+}
+.chip-logo .pin:nth-child(1) { top: -3px; left: 9px; }
+.chip-logo .pin:nth-child(2) { top: -3px; right: 9px; }
+.chip-logo .pin:nth-child(3) { bottom: -3px; left: 9px; }
+.chip-logo .pin:nth-child(4) { bottom: -3px; right: 9px; }
+
+header h1 {
+  font-family: var(--font-judul);
+  font-size: 1.05rem;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+header .sub {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--teks-redup);
+  letter-spacing: 0.5px;
+}
+
+.status { display: flex; gap: 10px; align-items: center; font-size: 0.85rem; color: var(--teks-redup); }
+
+.led-status {
+  font-family: var(--font-mono);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--garis);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.led-status::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--teks-redup);
+}
+.led-status.musik { color: var(--teal); border-color: var(--teal); }
+.led-status.musik::before { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+.led-status.bicara { color: var(--hijau); border-color: var(--hijau); }
+.led-status.bicara::before { background: var(--hijau); box-shadow: 0 0 8px var(--hijau); }
+.led-status.hening::before { background: var(--tembaga); }
+.led-status.putus { color: var(--bahaya); border-color: var(--bahaya); }
+.led-status.putus::before { background: var(--bahaya); box-shadow: 0 0 8px var(--bahaya); }
+
+/* ---------- konten ---------- */
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  position: relative;
+}
+section::before {
+  /* notch kecil ala IC chip di pojok kiri atas */
+  content: "";
+  position: absolute;
+  top: -1px; left: 22px;
+  width: 16px; height: 8px;
+  background: var(--pcb);
+  border: 1px solid var(--garis);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+section h2 {
+  margin-top: 0;
+  font-family: var(--font-judul);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--teks);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nomor-bagian {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--pcb);
+  background: var(--tembaga);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.ket { color: var(--teks-redup); font-size: 0.85rem; margin-top: -8px; }
+
+label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: var(--teks-redup);
+}
+
+input[type="text"], input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 10px;
+  background: #081310;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  color: var(--teks);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+input[type="text"]:focus, input[type="number"]:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0, 179, 172, 0.15);
+}
+
+.baris-slider { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+input[type="range"] { flex: 1; accent-color: var(--teal); }
+output {
+  font-family: var(--font-mono);
+  min-width: 48px;
+  text-align: right;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.toolbar button {
+  background: #081310;
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+}
+.toolbar button:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ---------- grid kartu animasi ---------- */
+.grid-animasi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 12px;
+}
+
+.kartu-animasi {
+  background: #081310;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.kartu-animasi:hover { border-color: var(--teal-redup); transform: translateY(-1px); }
+
+.kartu-animasi canvas.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #04060a;
+  border-bottom: 1px solid var(--garis);
+}
+
+.kartu-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+.kartu-footer .nomor {
+  font-family: var(--font-mono);
+  color: var(--teks-redup);
+  font-size: 0.72rem;
+}
+.kartu-footer .nama { flex: 1; color: var(--teks); }
+
+.kartu-khusus { margin-top: 6px; max-width: 320px; }
+.lencana {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--teks-redup);
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.lencana-bicara { color: var(--hijau); border-color: var(--hijau); }
+
+/* ---------- toggle switch (menggantikan checkbox polos) ---------- */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 21px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+.toggle .slider {
+  position: absolute;
+  inset: 0;
+  background: #1c2e2a;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.toggle .slider::before {
+  content: "";
+  position: absolute;
+  width: 15px; height: 15px;
+  left: 2px; top: 2px;
+  background: var(--teks-redup);
+  border-radius: 50%;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.toggle input:checked + .slider { background: var(--teal-redup); border-color: var(--teal); }
+.toggle input:checked + .slider::before { transform: translateX(17px); background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+
+/* ---------- aksi simpan ---------- */
+.aksi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  bottom: 0;
+  padding: 16px 0;
+  background: linear-gradient(to top, var(--pcb) 65%, transparent);
+}
+
+button#btnSimpan {
+  background: var(--teal);
+  color: #03110f;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: var(--font-judul);
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(0, 179, 172, 0.35);
+}
+button#btnSimpan:hover { filter: brightness(1.08); }
+button#btnSimpan:active { filter: brightness(0.92); }
+
+#pesanSimpan { font-size: 0.85rem; color: var(--hijau); font-family: var(--font-mono); }
+#pesanSimpan.gagal { color: var(--bahaya); }
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--teks-redup);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+footer code {
+  background: var(--panel);
+  border: 1px solid var(--garis);
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--tembaga);
+}
+
+@media (max-width: 480px) {
+  header { flex-direction: column; align-items: flex-start; }
+}

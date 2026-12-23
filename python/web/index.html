@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pengaturan Jam &amp; Animasi Musik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="papan-sirkuit" aria-hidden="true"></div>
+
+  <header>
+    <div class="merek">
+      <span class="chip-logo">
+        <span class="pin"></span><span class="pin"></span><span class="pin"></span><span class="pin"></span>
+        <span class="inti">∞</span>
+      </span>
+      <div>
+        <h1>Pengaturan Jam &amp; Animasi Musik</h1>
+        <p class="sub">LED Matrix &middot; Arduino &middot; py.py</p>
+      </div>
+    </div>
+    <div id="statusBox" class="status">
+      <span id="statusMode" class="led-status">memuat...</span>
+      <span id="statusPort"></span>
+    </div>
+  </header>
+
+  <main>
+    <form id="formPengaturan">
+
+      <section>
+        <h2><span class="nomor-bagian">01</span> Koneksi</h2>
+        <label>
+          Port Arduino
+          <input type="text" id="port_arduino" placeholder="auto (otomatis dicari)" />
+        </label>
+      </section>
+
+      <section>
+        <h2><span class="nomor-bagian">02</span> Deteksi &ldquo;Lagi Ngomong&rdquo; (Discord)</h2>
+        <p class="ket">Hanya jalan di Windows. Kalau pycaw tidak terpasang, bagian ini tidak akan berpengaruh.</p>
+        <label>
+          Nama proses yang dianggap &ldquo;lagi ngomong&rdquo;
+          <input type="text" id="nama_proses_bicara" placeholder="Discord.exe" />
+        </label>
+        <label>
+          Ambang sensitivitas (0.0 - 1.0, makin kecil makin sensitif)
+          <span class="baris-slider"><input type="range" id="ambang_bicara" min="0.005" max="0.3" step="0.005" /><output id="out_ambang_bicara"></output></span>
+        </label>
+        <label>
+          Tahan animasi bicara (ms) &mdash; supaya tidak kedip-kedip saat jeda bicara
+          <input type="number" id="tahan_bicara_ms" min="0" max="5000" step="50" />
+        </label>
+
+        <div class="kartu-animasi kartu-khusus">
+          <canvas class="preview" data-jenis="bicara" width="224" height="56"></canvas>
+          <div class="kartu-footer">
+            <span class="nama">Pratinjau: Robot Bicara</span>
+            <span class="lencana lencana-bicara">otomatis</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="nomor-bagian">03</span> Waktu Animasi Musik</h2>
+        <label>
+          Durasi tiap animasi (ms)
+          <input type="number" id="lama_gaya_ms" min="500" max="60000" step="100" />
+        </label>
+        <label>
+          Lama transisi (frame, 1 frame &asymp; 30ms)
+          <input type="number" id="lama_transisi_frame" min="2" max="255" step="1" />
+        </label>
+        <label>
+          Jeda hening sebelum balik ke jam (ms)
+          <input type="number" id="jeda_hening_ms" min="0" max="10000" step="50" />
+        </label>
+        <label>
+          Ancang-ancang berkedip sebelum ganti animasi (ms)
+          <input type="number" id="ancang_ancang_ms" min="0" max="5000" step="50" />
+        </label>
+
+        <div class="kartu-animasi kartu-khusus">
+          <canvas class="preview" data-jenis="jam" width="224" height="56"></canvas>
+          <div class="kartu-footer">
+            <span class="nama">Pratinjau: Tampilan Jam (saat hening)</span>
+            <span class="lencana">jam perangkat Anda</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="nomor-bagian">04</span> Kecerahan</h2>
+        <label>
+          Kecerahan dasar (0-15)
+          <span class="baris-slider"><input type="range" id="terang_dasar" min="0" max="15" step="1" /><output id="out_terang_dasar"></output></span>
+        </label>
+        <label>
+          Kecerahan saat beat / lagi ngomong keras (0-15)
+          <span class="baris-slider"><input type="range" id="terang_dentum" min="0" max="15" step="1" /><output id="out_terang_dentum"></output></span>
+        </label>
+      </section>
+
+      <section>
+        <h2><span class="nomor-bagian">05</span> Animasi Musik Aktif</h2>
+        <p class="ket">Pratinjau pakai data suara simulasi, cuma untuk menunjukkan gerakannya &mdash; bukan dari musik asli.</p>
+        <div class="toolbar">
+          <button type="button" id="btnSemua">Pilih Semua</button>
+          <button type="button" id="btnTidakAda">Batal Semua</button>
+          <button type="button" id="btnJeda">⏸ Jeda Semua Pratinjau</button>
+        </div>
+        <div id="daftarAnimasi" class="grid-animasi"></div>
+      </section>
+
+      <div class="aksi">
+        <button type="submit" id="btnSimpan">💾 Simpan &amp; Kirim ke Arduino</button>
+        <span id="pesanSimpan"></span>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <span>dibuat untuk dipasangkan dengan <code>jam_animasi_musik.ino</code></span>
+  </footer>
+
+  <script src="preview.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
